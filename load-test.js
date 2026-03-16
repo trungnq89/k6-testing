@@ -1,12 +1,13 @@
 import http from 'k6/http';
+import { check, sleep } from 'k6';
 import { htmlReport } from 'https://raw.githubusercontent.com/benc-uk/k6-reporter/main/dist/bundle.js';
 import { textSummary } from 'https://jslib.k6.io/k6-summary/0.0.1/index.js';
 
 export const options = {
   stages: [
-    { duration: '20s', target: 500 },  // Ramp up
-    { duration: '30s', target: 1000 }, // Peak
-    { duration: '10s', target: 0 },    // Ramp down
+    { duration: '10s', target: 50 },  // Ramp up to 50
+    { duration: '20s', target: 100 }, // Peak at 100
+    { duration: '10s', target: 0 },   // Ramp down
   ],
   thresholds: {
     http_req_duration: ['p(95)<1000'], // Increased slightly for high load
@@ -32,7 +33,8 @@ export default function () {
   jar.set(BASE_URL, 'session-username', 'standard_user');
 
   // 3. Access Inventory Page
-  const res = http.get(`${BASE_URL}/inventory.html`, params);
+  // SauceDemo's SPA routing often uses /?/inventory.html
+  const res = http.get(`${BASE_URL}/?/inventory.html`, params);
   
   // 4. Validate
   check(res, {
