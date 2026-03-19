@@ -13,6 +13,9 @@ export const options = {
     http_req_duration: ['p(95)<1000'], // Increased slightly for high load
     http_req_failed: ['rate<0.05'],    // 5% failure tolerance for 1k users
   },
+  tags: {
+    node_id: __ENV.NODE_ID || 'local',
+  },
 };
 
 const BASE_URL = 'https://www.saucedemo.com';

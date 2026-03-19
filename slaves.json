@@ -1,0 +1,16 @@
+[
+  {
+    "name": "local-docker-1",
+    "type": "docker",
+    "enabled": true
+  },
+  {
+    "name": "remote-ssh-slave",
+    "type": "ssh",
+    "user": "change_me",
+    "host": "0.0.0.0",
+    "path": "/tmp/k6-test",
+    "enabled": false,
+    "comment": "Set enabled to true and update details to use"
+  }
+]

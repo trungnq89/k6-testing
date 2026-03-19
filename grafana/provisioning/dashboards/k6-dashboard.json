@@ -92,7 +92,7 @@
           "steppedLine": false,
           "targets": [
             {
-              "alias": "Active VUs",
+              "alias": "VUs: $tag_node_id",
               "dsType": "influxdb",
               "groupBy": [
                 {
@@ -100,6 +100,12 @@
                     "$__interval"
                   ],
                   "type": "time"
+                },
+                {
+                  "params": [
+                    "node_id"
+                  ],
+                  "type": "tag"
                 },
                 {
                   "params": [
